@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,interactive-widget=resizes-content">
 <meta name="theme-color" content="#16181c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -243,6 +243,18 @@ td select{min-height:36px;border-radius:8px;border:1px solid var(--line);backgro
 .trow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 0;min-height:48px}.trow b{font-size:15px}.sw{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:.2s}.sw::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.sw.on{background:var(--acc)}.sw.on::after{left:21px}
 #toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 8px 8px 16px;width:max-content}#toast button{border:0;border-radius:8px;background:var(--acc);color:var(--acc2);font-weight:700;font-size:14px;min-height:40px;padding:0 14px;white-space:nowrap}#toast:not(.on){visibility:hidden}
 #insp.pop .ih{padding:0;align-items:flex-start}#insp.pop .ih::before{display:none}#insp.pop .stbar{order:0;border-top:0;padding:0;margin:10px 0 4px}
+/* nothing may make the page wider than the screen */
+html,main{overflow-x:clip}
+.canvas,.card,.slist,.rcard,.cloze,.ctx,.mn button,h1,h2,h3{overflow-wrap:anywhere}
+body:not(.insp-open) #insp.pop{display:none}
+#insp.pop .popf{flex-wrap:wrap}
+@media(max-width:760px){
+ .pager .btn{flex:0 1 auto;height:auto;padding-block:6px}.pager .btn svg{flex:none}
+ .abar .ico{flex:none}.abar .tog{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:380px){.abar{gap:3px;padding-inline:4px}.abar .tog{padding:0 7px;font-size:12px}.abar .ico{width:36px}.abar .play{width:46px;height:46px}}
+.abar #a-rate{flex:none}
+@media(max-width:340px){.abar .tog{padding:0 5px;font-size:11px}.abar .ico{width:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -647,7 +659,7 @@ function revealSel(){if(!R.sel||!R.full||wide.matches)return;const w=$(`#canvas 
 /* words you chose to save go to Parola once you've finished with them, so half-typed meanings don't */
 function sendPend(){const p=R.pend;R.pend=null;if(p){const e=V(p.l)[p.t];if(e&&e.s>=1&&e.s<=4)toParola(p.l,p.t,e)}}
 function placePop(){const box=$('#insp');box.classList.toggle('pop',!R.full);document.body.classList.toggle('insp-full',!!R.full);if(R.full||!R.sel){box.style.cssText='';return}
- const a=$(`#canvas .w[data-i="${R.sel.a}"]`);if(!a)return;const q=a.getBoundingClientRect(),W=innerWidth,w=Math.min(380,W-20),bar=$('#abar')?.offsetHeight||0;box.style.width=w+'px';const h=box.offsetHeight;
+ const a=$(`#canvas .w[data-i="${R.sel.a}"]`);if(!a)return;const q=a.getBoundingClientRect(),W=document.documentElement.clientWidth,w=Math.min(380,W-20),bar=$('#abar')?.offsetHeight||0;box.style.width=w+'px';const h=box.offsetHeight;
  let top=q.bottom+8;if(top+h>innerHeight-bar-8)top=q.top-h-8;if(top<62)top=Math.max(62,innerHeight-bar-h-8);
  box.style.left=Math.max(10,Math.min(W-w-10,q.left+q.width/2-w/2))+'px';box.style.top=(top+scrollY)+'px'}
 function meaningsFor(lang,term){const lex=LEX[lang]?.[term],ai=AIC[lang+'|'+term],own=V(lang)[term]?.tr,pk=pkOf(lang,term)?.b,key=lang==='zh'?term.replace(/ /g,''):term;const d=dLook(lang,key);
