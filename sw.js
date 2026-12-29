@@ -1,6 +1,6 @@
 // Keeps Lettura working offline. App files are cached on install; dictionaries, books, fonts,
 // the PDF reader and the voice engine are cached the first time they load.
-const CACHE = 'lettura-v2', BIG = 'lettura-data-2';
+const CACHE = 'lettura-v3', BIG = 'lettura-data-2';
 const APP = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'voice-worker.js', 'library/index.js?v=2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP)).then(() => self.skipWaiting()));
