@@ -37,7 +37,10 @@ async function say(v,text,id){const c=await load(v,id),ids=await phonemes(text,c
   const r=await c.s.run(feed);return wav(r.output.data,c.cfg.audio.sample_rate)}
 let q=Promise.resolve();
 onmessage=e=>{const{id,op,voice,text}=e.data;q=q.then(async()=>{try{
-  if(op==='drop'){const d=await db();if(d)await ask(d,'readwrite',o=>{const u=HF+encodeURI(voice.path);o.delete(u+'.json');return o.delete(u)});if(cur&&cur.path===voice.path)cur=null;postMessage({id,ok:1})}
+  if(op==='drop'){const d=await db();if(d)await ask(d,'readwrite',o=>{const u=HF+encodeURI(voice.path);o.delete(u+'.json');return o.delete(u)});if(cur&&cur.path===voice.path)cur=null;
+    /* last voice gone: the speech engine files aren't needed either. The page restarts this worker afterwards */
+    if(d){const left=await ask(d,'readonly',o=>o.getAllKeys());if(!left.some(k=>String(k).endsWith('.onnx')))await ask(d,'readwrite',o=>o.clear())}postMessage({id,ok:1})}
+  else if(op==='list'){const d=await db();postMessage({id,keys:d?await ask(d,'readonly',o=>o.getAllKeys()):[]})}
   else if(op==='load'){await load(voice,id);postMessage({id,ok:1})}
   else{const b=await say(voice,text,id);postMessage({id,wav:b},[b])}
  }catch(err){postMessage({id,err:String(err&&err.message||err)})}})};
